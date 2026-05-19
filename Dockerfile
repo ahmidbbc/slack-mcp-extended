@@ -1,0 +1,15 @@
+FROM golang:1.23-alpine AS builder
+
+WORKDIR /app
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o slack-mcp-extended .
+
+FROM scratch
+COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+COPY --from=builder /app/slack-mcp-extended /slack-mcp-extended
+
+LABEL io.modelcontextprotocol.server.name="io.github.ahmidbbc/slack-mcp-extended"
+
+ENTRYPOINT ["/slack-mcp-extended"]

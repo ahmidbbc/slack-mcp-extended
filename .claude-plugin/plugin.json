@@ -1,0 +1,26 @@
+{
+  "name": "slack-mcp-extended",
+  "version": "1.0.0",
+  "description": "Extended Slack MCP server with full attachment, Block Kit, pinned messages, bookmarks, user presence, custom emojis, file content, and write operations.",
+  "author": "Abdelhamid Benmeziane",
+  "mcpServers": {
+    "slack-extended": {
+      "command": "docker",
+      "args": [
+        "run", "--rm", "-i",
+        "-e", "SLACK_TOKEN",
+        "ahmidbbc/slack-mcp-extended:1.0.0"
+      ],
+      "env": {
+        "SLACK_TOKEN": "${user_config.slack_token}"
+      }
+    }
+  },
+  "user_config": {
+    "slack_token": {
+      "description": "Your Slack bot token (xoxb-...)",
+      "required": true,
+      "secret": true
+    }
+  }
+}
